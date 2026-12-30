@@ -1,0 +1,11 @@
+{
+  "name": "gltf-asset-receipt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A fail-closed, hash-bound GLB validation receipt and clip-name gate for CI",
+  "scripts": {"test":"node --test", "receipt":"node src/cli.mjs", "examples":"node examples/make-fixtures.mjs"},
+  "engines":{"node":">=20"},
+  "license":"MIT",
+  "dependencies":{"gltf-validator":"2.0.0-dev.3.10"}
+}
