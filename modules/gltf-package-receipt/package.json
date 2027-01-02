@@ -1,0 +1,23 @@
+{
+  "name": "gltf-package-resource-receipt",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated candidate module: local-only existence, SHA-256, byte-length, and path-containment receipt for external buffer and image URIs in a .gltf package. Does not modify GLB acceptance.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./browser": "./src/browser.mjs"
+  },
+  "bin": {
+    "gltf-package-receipt": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "fixtures": "node fixtures/make-fixtures.mjs"
+  },
+  "dependencies": {}
+}

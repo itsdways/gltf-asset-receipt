@@ -73,3 +73,14 @@ Create a fresh `ci-artifacts` directory beforehand. Gate both commands; never us
 This is an acceptance gate, not a full 3D QA or engine validator. A clip name does not guarantee meaningful motion, correct skeleton binding, correct duration, foot contact or visual playback. Khronos validator coverage itself is limited for some extensions. Test actual character animation and rendering in the target engine/browser separately. The tool does not inspect audio, SVG, shader or image quality, license or asset provenance, and it does not use the agent account or OpenAI API.
 
 The dependency is the official Apache-2.0 [gltf-validator](https://www.npmjs.com/package/gltf-validator) package. Original project code and synthetic fixture generator are MIT. See VERIFICATION.md for checks and limitations.
+
+## Multi-file glTF package receipt
+
+A separate, dependency-free [package receipt module](modules/gltf-package-receipt/README.md) checks local `.gltf` JSON packages with sibling buffers and images, recording byte lengths and SHA-256 hashes. It does not change the fail-closed GLB gate.
+
+```sh
+node modules/gltf-package-receipt/src/cli.mjs check model.gltf --receipt model.package-receipt.json
+node modules/gltf-package-receipt/src/cli.mjs verify model.gltf --receipt model.package-receipt.json
+```
+
+It is a completeness check, not full Khronos validation of a multi-file package. See the module README for limits and trusted-directory assumptions. Run `npm test` at repository root for both suites.
